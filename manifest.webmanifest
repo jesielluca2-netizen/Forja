@@ -1,1 +1,17 @@
 
+{
+  "name": "Forja - Treino Ferro & Ouro",
+  "short_name": "Forja",
+  "description": "App de treino de musculação e calistenia com divisão semanal, progresso e timer de descanso.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101113",
+  "theme_color": "#101113",
+  "icons": [
+    {
+      "src": "IMG-20261226-WA0005.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
