@@ -1,1 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Treino Ferro &amp; Ouro</title>
+<meta name="claude:search" content="Forja, app de treino de musculação e calistenia com divisão semanal. Marque exercícios, acompanhe o progresso e use o timer de descanso. Tema escuro com dourado.">
+<style>
+:root{color-scheme:dark;--bg:#101113;--card:#1a1c20;--line:#2e3138;--tx:#eceae4;--mu:#9a9da5;--au:#e5ac3c;--au2:#f7d98b;--grad:linear-gradient(135deg,#f7d98b,#e5ac3c 55%,#a87419);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:190px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.w{max-width:720px;margin:auto;padding:0 14px}
+h1{font-size:26px;font-weight:800;padding:18px 0 10px;color:var(--au)}
+h2{font-size:21px;line-height:1.2;margin:16px 0 4px}
+.rules{border:1px solid var(--au);border-radius:12px;padding:10px 14px;font-size:13px;background:#211c11}
+.rules b{color:var(--au2)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line)}
+button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 12px;cursor:pointer;white-space:nowrap}
+button:focus-visible,input:focus-visible{outline:2px solid var(--au2);outline-offset:2px}
+button.on{background:var(--grad);color:#17130a;border-color:transparent;font-weight:700}
+.mu{color:var(--mu);font-size:13px}
+.bar{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--grad);transition:width .25s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.ex{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin-top:10px}
+.ex input{width:26px;height:26px;flex:none;accent-color:var(--au);cursor:pointer}
+.ex h3{font-size:16px;line-height:1.3}
+.ex.done{border-color:#7a5c22}.ex.done h3{text-decoration:line-through;color:var(--mu)}
+.sets{font-size:19px;font-weight:800;color:var(--au2);margin:3px 0}
+.rest{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.rest button{font-size:13px;border-color:#6b531f;white-space:normal;text-align:left}
+.week{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;text-align:center;font-size:12px;margin-top:8px}
+.week div{background:var(--card);border-radius:8px;padding:6px 2px}
+#timer{position:fixed;left:0;right:0;bottom:0;background:#17181c;border-top:2px solid var(--au);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));z-index:8}
+#timer .w{padding:0}
+#clock{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;color:var(--au2)}
+#timer .bar{height:6px}
+#presets{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#presets button{padding:7px 0}
+#timer.end{animation:fl .5s 6}@keyframes fl{50%{background:#5a4211}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{color-scheme:light;--bg:#f4f1ff;--card:#fff;--line:#e4defa;--tx:#1d1640;--mu:#625c85;--au:#7c3aed;--au2:#6d28d9;--grad:linear-gradient(110deg,#2563eb,#7c3aed 40%,#db2777 75%,#ea580c)}
+body{background:radial-gradient(at 0 0,#bfdbfe,transparent 55%),radial-gradient(at 100% 15%,#fbcfe8,transparent 50%),radial-gradient(at 50% 100%,#fed7aa,transparent 60%),#f4f1ff;background-attachment:fixed;line-height:1.55;padding-bottom:230px}
+.w{padding-left:18px;padding-right:18px}
+h1{font-size:44px;letter-spacing:-1px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{margin:28px 0 10px}
+.rules{padding:18px;border:0;border-radius:22px;background:#ffffffd9;box-shadow:0 14px 34px #5b3fc02b}
+nav{gap:10px;padding-top:14px;padding-bottom:16px;background:#f4f1fff2;border:0}
+button{padding:11px 17px;border-radius:999px;box-shadow:0 4px 12px #5b3fc024}
+button.on{background:var(--grad);color:#fff;box-shadow:0 8px 20px #7c3aed66}
+button:active{transform:translateY(2px)}
+.ex{gap:16px;padding:22px 18px;margin-top:20px;border-radius:26px;border:1px solid #fff;box-shadow:0 18px 36px #5b3fc033,0 3px 8px #5b3fc01f}
+.ex.done{border-color:#34d399;background:#e7fbf1}
+.ex input{width:30px;height:30px;accent-color:#059669}
+.sets{font-size:25px;margin:8px 0}
+.rest{gap:10px;margin-top:16px}
+.rest button{border:0;background:#ede9fe;color:#5b21b6;font-weight:600}
+.bar{height:14px;margin:14px 0}
+.week{gap:8px}.week div{padding:10px 2px;border-radius:14px;box-shadow:0 6px 14px #5b3fc024}
+#timer{background:#fff;border:0;border-radius:28px 28px 0 0;box-shadow:0 -12px 34px #5b3fc040}
+#presets{gap:8px}
+@keyframes fl{50%{background:#ddd6fe}}
+body{font-size:14px;line-height:1.45;padding-bottom:180px}
+.mu{font-size:12.5px}
+h1{font-size:28px;text-shadow:none;padding:12px 0 8px}
+h2{font-size:17px;margin:18px 0 6px}
+.rules{font-size:12.5px;padding:12px 14px;border-radius:16px}
+nav{gap:7px;padding-top:9px;padding-bottom:9px}
+button{font-size:13px;padding:7px 12px}
+.ex{padding:13px;gap:11px;margin-top:11px;border-radius:16px}
+.ex h3{font-size:14.5px}
+.ex input{width:22px;height:22px}
+.sets{font-size:17px;margin:3px 0;text-shadow:none}
+.rest{gap:6px;margin-top:8px}
+.rest button{font-size:12px}
+.bar{height:9px;margin:8px 0}
+.week{font-size:11.5px;gap:5px}.week div{padding:6px 2px}
+#timer{padding-top:8px}
+#clock{font-size:28px}
+#presets{gap:6px}
+#presets button{padding:5px 0}
+.rules,.ex,.week div{box-shadow:inset 0 2px 6px #5b3fc01a}
+.ex{border:1px solid var(--line)}
+.ex.done{border-color:#34d399}
+button,button.on{box-shadow:none}
+button:active{transform:none;opacity:.7}
+.bar i{box-shadow:none}
+#timer{box-shadow:none;border-top:1px solid var(--line)}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="IMG-20261226-WA0005.jpg">
+<meta name="theme-color" content="#f4f1ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Forja">
+</head>
+<body>
+<div class="w">
+<h1>Forja</h1>
+<div class="rules"><b>Cadência:</b> 3s descida / 1s subida / 0s entre reps (exceto pausas indicadas).<br><b>Hidratação:</b> 2 L de água/dia. <b>Sono:</b> 21h às 5h. <b>Altura referência:</b> 1,80 m.</div>
+</div>
+<nav class="w" id="nav"></nav>
+<main class="w" id="main"></main>
+<section id="timer" aria-label="Timer de descanso"><div class="w">
+<div class="row"><div><div id="clock">00:00</div><div class="mu" id="tlabel">Escolha um descanso</div></div>
+<div><button id="pause">Pausar</button> <button id="zero">Zerar</button></div></div>
+<div class="bar"><i id="tbar" style="width:0"></i></div>
+<div id="presets"></div>
+</div></section>
+<script>
+const C='3s descendo / 1s subindo, 0s entre reps';
+const bra=[['45s entre braços',45],['60s após os dois lados',60]];
+const per=(a,b)=>[[a+'s entre pernas',a],[b+'s após os dois lados',b]];
+const s=n=>[[n+'s entre séries',n]];
+const e=(n,q,o,r)=>({n,q,o,r});
+const D=[
+{k:'seg',t:'Segunda',h:'Empurrar: peito, ombro lateral e tríceps',x:[
+e('Flexão Declinada','4x10–15','Pés na cama/cadeira, mãos nos apoios. '+C,s(90)),
+e('Flexão Profunda nos Apoios com Super Band nas costas','4x8–12',C,s(90)),
+e('Pike Push-Up Elevado','3x6–10','Pés na cama/cadeira, mãos nos apoios. '+C,s(90)),
+e('Elevação Lateral com Halter de 5 kg','4x12–15/braço','Sem balançar; pausa 1s no topo. '+C,bra),
+e('Tríceps Francês ou Testa no Colchonete com Halter de 5 kg','3x12–15/braço',C,bra)]},
+{k:'ter',t:'Terça',h:'Puxar: dorsal em V, costas e bíceps',x:[
+e('Barra Fixa Pronada Aberta','4x8–12','1s subida, 3s descida, 0s entre reps',s(120)),
+e('Barra Fixa Supinada Fechada (Chin-up)','3x6–10',C,s(90)),
+e('Remada Curvada pisando na Super Band','4x12–15','27 kg, pausa 1s no topo. '+C,s(90)),
+e('Crucifixo Invertido Inclinado com Halter de 5 kg','3x12–15/braço',C,bra),
+e('Rosca Direta pisando na Super Band','3x12',C,s(60)),
+e('Rosca Concentrada com Halter de 5 kg','3x12/braço',C,bra),
+e('Dead Hang (pendurado na barra)','2x30–40s','Isometria: sustente pendurado',s(60))]},
+{k:'qua',t:'Quarta',h:'Pernas + condicionamento leve',x:[
+e('Agachamento Goblet com Halter 5 kg no peito (ou Super Band nos ombros)','4x15–20',C,s(90)),
+e('Agachamento Búlgaro com Halter 5 kg','4x10–12/perna',C,per(60,90)),
+e('Stiff Unilateral com Halter 5 kg','3x12/perna',C,per(45,60)),
+e('Panturrilha Unilateral em degrau com Halter 5 kg','4x15–20/perna',C,per(30,45)),
+e('Corda de Pular ritmo contínuo leve','10 min','Bloco único ou 5x2 min com 30s de descanso + alongamento no colchonete 1,80 m',[['30s entre blocos (5x2)',30]])]},
+{k:'qui',t:'Quinta',h:'Ombros largos, trapézio e peitoral superior',x:[
+e('Desenvolvimento de Ombros em pé com Halter 5 kg','4x10–12/braço',C,bra),
+e('Elevação Lateral com Halter 5 kg','5x12–15/braço','Pausa 1s no topo. '+C,bra),
+e('Encolhimento de Ombros com Super Band','4x12–15','27 kg, pausa 2s no topo. '+C,s(60)),
+e('Flexão Diamante ou Fechada nos Apoios','3x10–12',C,s(90)),
+e('Barra Fixa Limpa','3x6–8','Longe da falha, só técnica. '+C,s(90))]},
+{k:'sex',t:'Sexta',h:'Core de aço + braços + queima de gordura',x:[
+e('Roda Abdominal no Colchonete 1,80 m','4x8–12',C,s(90)),
+e('Elevação de Pernas Pendurado na Barra (ou colchonete)','3x12–15',C,s(60)),
+e('Prancha Abdominal no Colchonete','3x45–60s','Isometria: sustente a posição',s(60)),
+e('Superset Final de Braço','3 voltas','Rosca Martelo Halter 5 kg (12/braço) + Tríceps Corda Super Band (12–15). 0s na transição. '+C,[['60s ao fim da volta',60]]),
+e('Corda de Pular Intervalado','12–15 min','40s ritmo firme / 20s descanso',[['40s de ritmo firme',40],['20s de descanso',20]])]}];
+const tabs=[...D.map(d=>[d.k,d.t]),['fds','Fim de Semana']];
+const KEY='treinoFerro';
+let db={};
+try{db=JSON.parse(localStorage.getItem(KEY))||{}}catch(_){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(_){}};
+const $=id=>document.getElementById(id);
+function week(off=0){
+ const n=new Date(),d=new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()-off*7));
+ d.setUTCDate(d.getUTCDate()+4-(d.getUTCDay()||7));
+ const y=d.getUTCFullYear();
+ return y+'-S'+String(Math.ceil(((d-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0');
+}
+function dateOf(i){const n=new Date();n.setDate(n.getDate()-((n.getDay()+6)%7)+i);return n.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'})}
+const done=(w,k)=>(db[w]&&db[w][k])||[];
+const pct=(w,d)=>Math.round(done(w,d.k).length/d.x.length*100);
+let tab=['fds','seg','ter','qua','qui','sex','fds'][new Date().getDay()],armed=false;
+function history(){
+ let h='<h2>Consistência</h2><p class="mu">Treinos 100% concluídos por semana (de 5)</p><div class="week">';
+ for(let i=5;i>=0;i--){const w=week(i);h+=`<div>${i?w.slice(5):'Atual'}<br><b>${D.filter(d=>pct(w,d)===100).length}/5</b></div>`}
+ return h+'</div>';
+}
+function render(){
+ $('nav').innerHTML=tabs.map(([k,t])=>`<button data-tab="${k}" class="${k===tab?'on':''}" aria-pressed="${k===tab}">${t}</button>`).join('');
+ const i=D.findIndex(d=>d.k===tab);let h;
+ if(i>=0){
+ const d=D[i],w=week(),dn=done(w,d.k),p=pct(w,d);
+ h=`<h2>${d.h}</h2><p class="mu">${d.t}, ${dateOf(i)}</p>
+ <div class="row"><span>${p}% concluído (${dn.length}/${d.x.length})${p===100?' 🏆':''}</span><button id="reset">${armed?'Toque de novo para apagar':'Resetar dia'}</button></div>
+ <div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%"></i></div>`+
+ d.x.map((x,j)=>`<article class="ex ${dn.includes(j)?'done':''}"><input type="checkbox" data-ex="${j}" ${dn.includes(j)?'checked':''} aria-label="Concluir ${x.n}"><div><h3>${x.n}</h3><div class="sets">${x.q}</div><p class="mu">${x.o}</p><div class="rest">${x.r.map(([l,v])=>`<button data-sec="${v}" data-name="${x.n}">⏱ ${l}</button>`).join('')}</div></div></article>`).join('')+history();
+ }else{
+ h='<h2>Sábado e domingo: descanso total obrigatório</h2><p>Sem treinar e sem testar máximo na barra. Recupere, durma das 21h às 5h e beba seus 2 L de água.</p>'+history();
+ }
+ $('main').innerHTML=h;
+}
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.tab){tab=b.dataset.tab;armed=false;const x=$('nav').scrollLeft;render();$('nav').scrollLeft=x}
+ else if(b.id==='reset'){
+ if(armed){const w=week();if(db[w])delete db[w][tab];save();armed=false}
+ else{armed=true;setTimeout(()=>{if(armed){armed=false;render()}},3000)}
+ render();
+ }else if(b.dataset.sec)start(+b.dataset.sec,b.dataset.name||'Descanso rápido');
+});
+document.addEventListener('change',ev=>{
+ const j=ev.target.dataset.ex;if(j===undefined)return;
+ const w=week();db[w]=db[w]||{};
+ const set=new Set(db[w][tab]);ev.target.checked?set.add(+j):set.delete(+j);
+ db[w][tab]=[...set];save();render();
+});
+let total=0,left=0,end=0,iv=null,ac;
+function audio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(_){}}
+function beep(){
+ if(!ac)return;
+ [0,.25,.5].forEach((t,i)=>{const o=ac.createOscillator(),g=ac.createGain(),at=ac.currentTime+t;
+ o.frequency.value=i===2?1175:880;g.gain.setValueAtTime(.4,at);g.gain.exponentialRampToValueAtTime(.001,at+.2);
+ o.connect(g);g.connect(ac.destination);o.start(at);o.stop(at+.21)});
+}
+function show(){
+ const v=Math.ceil(left);
+ $('clock').textContent=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0');
+ $('tbar').style.width=(total?left/total*100:0)+'%';
+ $('pause').textContent=!iv&&left>0?'Retomar':'Pausar';
+}
+function stop(){clearInterval(iv);iv=null}
+function run(){end=Date.now()+left*1000;iv=setInterval(tick,200);show()}
+function tick(){
+ left=Math.max(0,(end-Date.now())/1000);
+ if(!left){stop();beep();$('tlabel').textContent='Descanso encerrado. Vai!';$('timer').classList.add('end');navigator.vibrate&&navigator.vibrate([200,100,200])}
+ show();
+}
+function start(sec,name){audio();stop();$('timer').classList.remove('end');total=left=sec;$('tlabel').textContent=name+' ('+sec+'s)';run()}
+$('pause').onclick=()=>{audio();if(iv){tick();stop();show()}else if(left>0)run()};
+$('zero').onclick=()=>{stop();total=left=0;$('timer').classList.remove('end');$('tlabel').textContent='Escolha um descanso';show()};
+$('presets').innerHTML=[30,45,60,90,120].map(v=>`<button data-sec="${v}">${v}s</button>`).join('');
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render()});
+render();
+</script>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+</body>
+</html>
 
